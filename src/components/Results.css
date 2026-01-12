@@ -1,0 +1,200 @@
+.results {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.results-header {
+  margin-bottom: 3rem;
+}
+
+.results-header h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2.5em;
+  background: linear-gradient(135deg, #646cff 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.preferences-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  background: rgba(100, 108, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 108, 255, 0.2);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.summary-label {
+  font-size: 0.85em;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-value {
+  font-size: 1.1em;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.suggestions {
+  margin-bottom: 2rem;
+}
+
+.suggestions h3 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8em;
+}
+
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.suggestion-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(100, 108, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(100, 108, 255, 0.3);
+  border-color: rgba(100, 108, 255, 0.5);
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.4em 0.8em;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.suggestion-card h4 {
+  font-size: 1.4em;
+  margin-bottom: 0.8rem;
+  color: #646cff;
+}
+
+.description {
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.suggestion-details {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95em;
+}
+
+.detail-icon {
+  font-size: 1.2em;
+}
+
+.no-suggestions {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+}
+
+.no-suggestions h3 {
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.no-suggestions p {
+  color: #aaa;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.reset-button {
+  display: block;
+  margin: 2rem auto;
+  background: transparent;
+  color: #646cff;
+  border: 2px solid #646cff;
+  padding: 0.8em 2em;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.reset-button:hover {
+  background: #646cff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .results-header h2 {
+    font-size: 1.8em;
+  }
+
+  .preferences-summary {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .suggestions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .suggestion-card h4 {
+    font-size: 1.2em;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .suggestion-card {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(100, 108, 255, 0.3);
+  }
+
+  .suggestion-card:hover {
+    box-shadow: 0 10px 30px rgba(100, 108, 255, 0.2);
+  }
+
+  .description {
+    color: #666;
+  }
+
+  .preferences-summary {
+    background: rgba(100, 108, 255, 0.05);
+  }
+}
