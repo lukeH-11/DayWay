@@ -404,10 +404,13 @@
 
         body.light-mode .skip-btn {
             color: #57606a;
+            border-color: #d0d7de;
         }
 
         body.light-mode .skip-btn:hover {
             color: #0969da;
+            border-color: #0969da;
+            background: rgba(9, 105, 218, 0.05);
         }
 
         body.light-mode .user-info {
@@ -608,17 +611,25 @@
         .skip-btn {
             background: transparent;
             color: #8b949e;
-            border: none;
-            padding: 10px;
-            font-size: 0.9em;
+            border: 1px solid #30363d;
+            padding: 12px;
+            font-size: 0.95em;
             cursor: pointer;
             width: 100%;
-            margin-top: 15px;
-            transition: color 0.2s;
+            margin-top: 20px;
+            transition: all 0.2s;
+            border-radius: 6px;
+            font-weight: 500;
         }
 
         .skip-btn:hover {
             color: #58a6ff;
+            border-color: #58a6ff;
+            background: rgba(88, 166, 255, 0.05);
+        }
+
+        .skip-btn:active {
+            transform: scale(0.98);
         }
 
         .user-header {
@@ -758,7 +769,7 @@
                 <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign in</a></p>
             </div>
 
-            <button class="skip-btn" id="skipAuth">Skip for now</button>
+            <button class="skip-btn" id="skipAuth">Continue without signing in</button>
         </div>
     </div>
 
@@ -928,16 +939,6 @@
             });
         });
 
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
         let currentUser = null;
         let userLocation = null;
 
@@ -945,6 +946,64 @@
         window.addEventListener('DOMContentLoaded', () => {
             // Initialize theme
             initTheme();
+            
+            // Set up auth buttons
+            document.getElementById('skipAuth').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('authModal').classList.add('hidden');
+            });
+
+            document.getElementById('showSignup').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('signupForm').classList.remove('hidden');
+                document.getElementById('authTitle').textContent = 'Create Your Account';
+            });
+
+            document.getElementById('showLogin').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('signupForm').classList.add('hidden');
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('authTitle').textContent = 'Welcome to DayWay!';
+            });
+
+            document.getElementById('signupBtn').addEventListener('click', () => {
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+
+                if (name && email && password) {
+                    currentUser = {
+                        id: Date.now(),
+                        name: name,
+                        email: email,
+                        favorites: []
+                    };
+                    localStorage.setItem('dayway_user', JSON.stringify(currentUser));
+                    document.getElementById('authModal').classList.add('hidden');
+                    updateUserDisplay();
+                } else {
+                    alert('Please fill in all fields');
+                }
+            });
+
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                if (email && password) {
+                    const savedUser = localStorage.getItem('dayway_user');
+                    if (savedUser) {
+                        currentUser = JSON.parse(savedUser);
+                        document.getElementById('authModal').classList.add('hidden');
+                        updateUserDisplay();
+                    } else {
+                        alert('No account found. Please sign up first!');
+                    }
+                } else {
+                    alert('Please enter email and password');
+                }
+            });
             
             // Check if user is logged in
             const savedUser = localStorage.getItem('dayway_user');
@@ -958,64 +1017,7 @@
             getUserLocation();
         });
 
-        // Authentication handlers
-        document.getElementById('showSignup').addEventListener('click', (e) => {
-            e.preventDefault();
-            document.getElementById('loginForm').classList.add('hidden');
-            document.getElementById('signupForm').classList.remove('hidden');
-            document.getElementById('authTitle').textContent = 'Create Your Account';
-        });
 
-        document.getElementById('showLogin').addEventListener('click', (e) => {
-            e.preventDefault();
-            document.getElementById('signupForm').classList.add('hidden');
-            document.getElementById('loginForm').classList.remove('hidden');
-            document.getElementById('authTitle').textContent = 'Welcome to DayWay!';
-        });
-
-        document.getElementById('signupBtn').addEventListener('click', () => {
-            const name = document.getElementById('signupName').value;
-            const email = document.getElementById('signupEmail').value;
-            const password = document.getElementById('signupPassword').value;
-
-            if (name && email && password) {
-                currentUser = {
-                    id: Date.now(),
-                    name: name,
-                    email: email,
-                    favorites: []
-                };
-                localStorage.setItem('dayway_user', JSON.stringify(currentUser));
-                document.getElementById('authModal').classList.add('hidden');
-                updateUserDisplay();
-            } else {
-                alert('Please fill in all fields');
-            }
-        });
-
-        document.getElementById('loginBtn').addEventListener('click', () => {
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
-
-            if (email && password) {
-                // In a real app, this would verify credentials with a backend
-                // For now, we'll simulate login
-                const savedUser = localStorage.getItem('dayway_user');
-                if (savedUser) {
-                    currentUser = JSON.parse(savedUser);
-                    document.getElementById('authModal').classList.add('hidden');
-                    updateUserDisplay();
-                } else {
-                    alert('No account found. Please sign up first!');
-                }
-            } else {
-                alert('Please enter email and password');
-            }
-        });
-
-        document.getElementById('skipAuth').addEventListener('click', () => {
-            document.getElementById('authModal').classList.add('hidden');
-        });
 
         document.getElementById('favoritesBtn').addEventListener('click', () => {
             if (!currentUser) {
